@@ -33,7 +33,7 @@ export interface FluffyContent {
   content?: FluffyContent[];
 }
 
-export interface JSONData {}
+export type JSONData = {};
 
 export enum PurpleNodeType {
   Paragraph = "paragraph",

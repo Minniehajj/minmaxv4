@@ -1,6 +1,6 @@
 import * as Switch from "@radix-ui/react-switch";
-import { FC } from "react";
-import { SwitchPrimitiveProps } from ".";
+import type { FC } from "react";
+import type { SwitchPrimitiveProps } from ".";
 
 export const ToggleSwitch: FC<SwitchPrimitiveProps> = (props) => {
   return (

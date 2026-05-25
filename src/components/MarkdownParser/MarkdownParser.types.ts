@@ -1,3 +1,3 @@
 export type MarkdownParserProps = {
-    children: string;
-  };
+  children: string;
+};

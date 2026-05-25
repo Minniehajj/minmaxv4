@@ -2,11 +2,11 @@ import reactStringReplace from "react-string-replace";
 // import { CardToolTip } from "../CardToolTip";
 
 import Link from "next/link";
-import { ArticleBodyProps } from ".";
+import type { FC, PropsWithChildren, ReactNode } from "react";
 import { CardToolTip } from "../CardToolTip";
-import { FC, PropsWithChildren } from "react";
+import type { ArticleBodyProps } from ".";
 export const ArticleBody = ({ ...props }: ArticleBodyProps) => {
-  let parsedBody;
+  let parsedBody: ReactNode;
   const p = /\[([\s\w\d-+_/,'’&À-ÿ]*)\]/g;
 
   if (props.nodeType === "text") {
@@ -29,7 +29,6 @@ export const ArticleBody = ({ ...props }: ArticleBodyProps) => {
 
 export const ArticleBodyFromJSON: FC<PropsWithChildren> = ({ children }) => {
   const stringifiedChildren = JSON.stringify(children);
-  let parsedBody;
   const p = /\[([\s\w\d-+_/,'’&À-ÿ]*)\]/g;
   const body = stringifiedChildren
     .replace(/[\u2018\u2019]/g, "'")
@@ -37,7 +36,7 @@ export const ArticleBodyFromJSON: FC<PropsWithChildren> = ({ children }) => {
     .slice(2, -2)
     .replace(/\\n/g, "");
 
-  parsedBody = reactStringReplace(body, p, (match, i) => (
+  const parsedBody = reactStringReplace(body, p, (match, i) => (
     <CardToolTip key={`index-${i}`} name={match} />
   ));
   return <>{parsedBody}</>;

@@ -1,4 +1,4 @@
-import { Card, Cards } from "scryfall-api";
+import { type Card, Cards } from "scryfall-api";
 
 const getCard = async (name: string): Promise<Card | null | undefined> => {
   const card = Cards.byName(name, true)

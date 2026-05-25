@@ -1,10 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useHits } from "react-instantsearch";
-import { ReactNode } from "react";
-import { CardToolTip } from "../CardToolTip";
-import { useSearchBox } from "react-instantsearch";
+import type { ReactNode } from "react";
+import { useHits, useSearchBox } from "react-instantsearch";
 import reactStringReplace from "react-string-replace";
+import { CardToolTip } from "../CardToolTip";
 
 const filterText = (text: string) => {
   const parsedtext = text?.replace(/[\u2018\u2019]/g, "'");

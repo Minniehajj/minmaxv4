@@ -1,7 +1,7 @@
 "use client";
-import { Author } from "@/types";
 import * as Avatar from "@radix-ui/react-avatar";
-import { FC } from "react";
+import type { FC } from "react";
+import type { Author } from "@/types";
 export const AuthorImage: FC<Author> = (author) => {
   return (
     <>

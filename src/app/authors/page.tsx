@@ -1,9 +1,9 @@
+import type { Metadata } from "next";
+import { draftMode } from "next/headers";
 import { PrimaryAuthors } from "@/components/PrimaryAuthors";
 import { SecondaryAuthors } from "@/components/SecondaryAuthors";
 import { getAuthors } from "@/lib/fetch/getAuthors";
-import { Author } from "@/types";
-import { Metadata } from "next";
-import { draftMode } from "next/headers";
+import type { Author } from "@/types";
 
 export const metadata: Metadata = {
   title: "",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const AuthorsPage = async () => {
-  const { isEnabled } = draftMode();
+  const { isEnabled } = await draftMode();
   const { authors } = await getAuthors(isEnabled);
   const primaryAuthors: Author[] = [];
   const secondaryAuthors: Author[] = [];

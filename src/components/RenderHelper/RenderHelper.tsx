@@ -1,11 +1,9 @@
-import Youtube from "react-youtube";
 import Image from "next/image";
-
 // import { Decklist } from "../../organisms/Decklist";
 // import TweetEmbed from "../TweetEmbed/TweetEmbed";
-import { Key } from "react";
+import type { Key } from "react";
 import getYoutubeId from "@/lib/getYoutubeId";
-import { ArticleBody, ArticleBodyProps } from "../ArticleBody";
+import { ArticleBody, type ArticleBodyProps } from "../ArticleBody";
 import { YoutubeRenderer } from "../YoutubeRenderer";
 
 export const RenderAsset = (assetMap: any): any => {
@@ -14,7 +12,7 @@ export const RenderAsset = (assetMap: any): any => {
   }) => {
     const asset = assetMap.get(node.data.target.sys.id);
     if (!asset) {
-      return <></>;
+      return null;
     }
     switch (asset.contentType) {
       case "image/png":
@@ -29,7 +27,7 @@ export const RenderAsset = (assetMap: any): any => {
           />
         );
       default:
-        return <></>;
+        return null;
     }
   };
   return RenderAssetFunction;
@@ -41,45 +39,44 @@ export const RenderEntry = (entryMap: any): any => {
   }) => {
     const entry = entryMap.get(node.data.target.sys.id);
     if (!entry) {
-      return <></>;
+      return null;
     }
     switch (entry.__typename) {
-      case "Video":
+      case "Video": {
         const videoId = getYoutubeId(entry.url);
         if (!videoId) return null;
         return <YoutubeRenderer videoId={videoId} title={entry.title} />;
+      }
       // case "Decklist":
       // return <Decklist list={entry.list} title={entry.title} />;
       // case "TwitterEmbed":
       //   return <TweetEmbed tweetId={entry.tweetId} />;
       default:
-        return <></>;
+        return null;
     }
   };
   return RenderEntryFunction;
 };
 
 export const RenderBlock = () => {
-  const RenderBlockFunction = (node: any, children: any) => {
+  const RenderBlockFunction = (node: any, _children: any) => {
     const asset = node;
     if (!asset) {
-      return <></>;
+      return null;
     }
     switch (asset.nodeType) {
-      case "paragraph":
+      case "paragraph": {
         const block = asset.content.map(
-          (
-            child: JSX.IntrinsicAttributes & ArticleBodyProps,
-            index: Key | null | undefined
-          ) => {
+          (child: ArticleBodyProps, index: Key | null | undefined) => {
             return <ArticleBody {...child} key={index} />;
-          }
+          },
         );
         return <p>{block}</p>;
+      }
       case "embedded-asset-block":
         return <RenderAsset assetMap={asset} />;
       default:
-        return <></>;
+        return null;
     }
   };
   return RenderBlockFunction;

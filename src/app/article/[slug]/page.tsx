@@ -2,8 +2,8 @@ import { documentToReactComponents } from "@contentful/rich-text-react-renderer"
 import { CalendarIcon, TimerIcon } from "@radix-ui/react-icons";
 import type { Metadata, ResolvingMetadata } from "next";
 import { draftMode } from "next/headers";
-import { notFound } from "next/navigation";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 
 import { AuthorsGroup } from "@/components/AuthorsGroup";
 import { MarkdownParser } from "@/components/MarkdownParser";
@@ -12,15 +12,16 @@ import { getPostAndMorePosts } from "@/lib/fetch/getPostAndMorePosts";
 import { formatDateTime } from "@/lib/utils";
 
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 export async function generateMetadata(
   { params }: Props,
-  parent: ResolvingMetadata
+  parent: ResolvingMetadata,
 ): Promise<Metadata> {
-  const { isEnabled } = draftMode();
-  const { post } = await getPostAndMorePosts(params.slug, isEnabled);
+  const { slug } = await params;
+  const { isEnabled } = await draftMode();
+  const { post } = await getPostAndMorePosts(slug, isEnabled);
 
   if (!post) {
     return { title: "Post not found" };
@@ -41,9 +42,10 @@ export async function generateMetadata(
   };
 }
 
-const PostPage = async ({ params }: { params: { slug: string } }) => {
-  const { isEnabled } = draftMode();
-  const { post } = await getPostAndMorePosts(params.slug, isEnabled);
+const PostPage = async ({ params }: Props) => {
+  const { slug } = await params;
+  const { isEnabled } = await draftMode();
+  const { post } = await getPostAndMorePosts(slug, isEnabled);
 
   if (!post) {
     notFound();
@@ -86,14 +88,18 @@ const PostPage = async ({ params }: { params: { slug: string } }) => {
           ) : (
             documentToReactComponents(
               post.pageBody.json,
-              RichText(post.pageBody)
+              RichText(post.pageBody),
             )
           )}
         </div>
       )}
       <div
         className="fixed top-0 left-0 -z-10 h-full min-h-[1080px] w-full bg-theme-white bg-cover bg-center bg-no-repeat bg-blend-screen dark:bg-theme-black dark:bg-blend-multiply"
-        style={post.heroImage ? { backgroundImage: `url(${post.heroImage.url})` } : {}}
+        style={
+          post.heroImage
+            ? { backgroundImage: `url(${post.heroImage.url})` }
+            : {}
+        }
       />
     </main>
   );

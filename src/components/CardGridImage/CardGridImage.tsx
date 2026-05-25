@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
-import { FC, useState } from "react";
-import { CardGridImageProps } from ".";
+import { type FC, useState } from "react";
+import type { CardGridImageProps } from ".";
 
 export const CardGridImage: FC<CardGridImageProps> = ({
   src,

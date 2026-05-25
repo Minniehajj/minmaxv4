@@ -1,9 +1,9 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { PostProps } from "@/types";
+import { useState } from "react";
+import type { PostProps } from "@/types";
 import { Hero } from "../Hero";
 import { MoreArticles } from "../MoreArticles";
-import { useState } from "react";
 
 const HomeClient = ({
   heroPost,
@@ -37,7 +37,7 @@ const HomeClient = ({
       />
       <AnimatePresence>
         <motion.div
-          key={backgroundImage + "-background"}
+          key={`${backgroundImage}-background`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.75 }}
           exit={{ opacity: 0 }}

@@ -1,7 +1,7 @@
-import Link from "next/link";
-import { FC } from "react";
-import { NavIconProps } from "./types";
 import * as Tooltip from "@radix-ui/react-tooltip";
+import Link from "next/link";
+import type { FC } from "react";
+import type { NavIconProps } from "./types";
 
 const NavIcon: FC<NavIconProps> = ({ Icon, link }) => {
   return (

@@ -1,14 +1,7 @@
-import NavSVG from "@/public/minmax_rgb.svg";
 import Link from "next/link";
+import NavSVG from "@/public/minmax_rgb.svg";
 import { NavGroup } from "./NavGroup";
-import dynamic from "next/dynamic";
-
-const ThemeToggleButton = dynamic(
-  () => import("../ThemeToggleButton/ThemeToggleButton"),
-  {
-    ssr: false,
-  }
-);
+import { NavThemeToggleButton } from "./NavThemeToggleButton";
 
 export const Nav = () => {
   return (
@@ -25,7 +18,7 @@ export const Nav = () => {
         </div>
         <div className="flex flex-grow gap-2 sm:gap-12">
           <NavGroup />
-          <ThemeToggleButton />
+          <NavThemeToggleButton />
         </div>
       </nav>
     </header>
