@@ -1,12 +1,12 @@
 "use client";
-import { Input } from "@/components/ui/input";
+import { MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { useRef, useState } from "react";
 import { useSearchBox } from "react-instantsearch";
 import { Button } from "@/components/ui/button";
-import { MagnifyingGlassIcon } from "@radix-ui/react-icons";
+import { Input } from "@/components/ui/input";
 
 export const SearchBox = () => {
-  const { query, refine, clear } = useSearchBox();
+  const { query, refine } = useSearchBox();
   const [inputValue, setInputValue] = useState(query);
   const inputRef = useRef<HTMLInputElement>(null);
   const setQuery = (value: string) => {

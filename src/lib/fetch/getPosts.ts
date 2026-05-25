@@ -1,4 +1,4 @@
-import { PostProps } from "@/types";
+import type { PostProps } from "@/types";
 import { extractPostEntries, extractPostEntriesFromAuthors } from "../extract";
 import { POST_GRAPHQL_FIELDS } from "../graphQLFields";
 import { fetchGraphQL } from "./fetchGraphQL";
@@ -10,14 +10,16 @@ type SlugTotals = {
   slugs: { slug: string }[];
 };
 
-const emptyTotals: SlugTotals = {
+const _emptyTotals: SlugTotals = {
   totalPosts: 0,
   totalPages: 0,
   paths: [],
   slugs: [],
 };
 
-export async function getAllPostSlugs(isDraftMode: boolean): Promise<SlugTotals> {
+export async function getAllPostSlugs(
+  isDraftMode: boolean,
+): Promise<SlugTotals> {
   const entries = await fetchGraphQL(
     `query {
       postCollection(where: { slug_exists: true }, preview: ${
@@ -28,7 +30,7 @@ export async function getAllPostSlugs(isDraftMode: boolean): Promise<SlugTotals>
         }
       }
     }`,
-    isDraftMode
+    isDraftMode,
   );
 
   const data = entries?.data as
@@ -53,7 +55,7 @@ export async function getAllPostSlugs(isDraftMode: boolean): Promise<SlugTotals>
 
 export async function getAllPosts(
   isDraftMode: boolean,
-  page: number = 1
+  page: number = 1,
 ): Promise<PostProps[]> {
   const queryLimit = page === 1 ? 7 : 6;
   const skipMultiplier = page === 1 ? 0 : page - 1;
@@ -61,16 +63,16 @@ export async function getAllPosts(
   const entries = await fetchGraphQL(
     `query {
       postCollection(limit: ${queryLimit}, skip: ${
-    page === 1 ? skip : skip + 1
-  } where: { slug_exists: true }, order: publishDate_DESC, preview: ${
-    isDraftMode ? "true" : "false"
-  }) {
+        page === 1 ? skip : skip + 1
+      } where: { slug_exists: true }, order: publishDate_DESC, preview: ${
+        isDraftMode ? "true" : "false"
+      }) {
         items {
           ${POST_GRAPHQL_FIELDS}
         }
       }
     }`,
-    isDraftMode
+    isDraftMode,
   );
   return extractPostEntries(entries?.data ?? {});
 }
@@ -78,7 +80,7 @@ export async function getAllPosts(
 export async function getAllPostsByAuthor(
   authorSlug: string,
   page: number,
-  isDraftMode: boolean
+  isDraftMode: boolean,
 ): Promise<PostProps[]> {
   const queryLimit = 6;
   const skipMultiplier = page === 1 ? 0 : page - 1;
@@ -86,8 +88,8 @@ export async function getAllPostsByAuthor(
   const entries = await fetchGraphQL(
     `query {
       authorCollection(limit: 1, where: { slug: "${authorSlug}" }, preview: ${
-      isDraftMode ? "true" : "false"
-    }) {
+        isDraftMode ? "true" : "false"
+      }) {
         items {
           linkedFrom {
             postCollection(limit: 6, skip: ${
@@ -108,7 +110,7 @@ export async function getAllPostsByAuthor(
         }
       }
     }`,
-    isDraftMode
+    isDraftMode,
   );
 
   return extractPostEntriesFromAuthors(entries?.data ?? {});
@@ -116,7 +118,7 @@ export async function getAllPostsByAuthor(
 
 export async function getAllPostSlugsByAuthor(
   authorSlug: string,
-  isDraftMode: boolean
+  isDraftMode: boolean,
 ): Promise<{
   totalPosts: number;
   totalPages: number;
@@ -138,7 +140,7 @@ export async function getAllPostSlugsByAuthor(
         }
       }
     }`,
-    isDraftMode
+    isDraftMode,
   );
 
   const data = entries?.data as

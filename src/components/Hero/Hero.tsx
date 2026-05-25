@@ -1,12 +1,11 @@
 "use client";
+import { ArrowRightIcon, CalendarIcon, TimerIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
 import Link from "next/link";
-import { FC } from "react";
-import { ArrowRightIcon, CalendarIcon, TimerIcon } from "@radix-ui/react-icons";
-import * as Avatar from "@radix-ui/react-avatar";
-import { HeroProps } from ".";
-import { AuthorsGroup } from "../AuthorsGroup";
+import type { FC } from "react";
 import { formatDateTime } from "@/lib/utils";
+import { AuthorsGroup } from "../AuthorsGroup";
+import type { HeroProps } from ".";
 
 const Hero: FC<HeroProps> = ({
   title,

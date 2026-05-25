@@ -1,19 +1,27 @@
+import { draftMode } from "next/headers";
 import { PaginatedClient } from "@/components/PaginatedClient";
 import {
-  getAllPostsByAuthor,
   getAllPostSlugsByAuthor,
+  getAllPostsByAuthor,
 } from "@/lib/fetch/getPosts";
 
-import { draftMode } from "next/headers";
-
-const AuthorPosts = async ({ params }: { params: { slug: string } }) => {
-  const { isEnabled } = draftMode();
-  const posts = await getAllPostsByAuthor(params.slug, 1, isEnabled);
-  const { totalPages } = await getAllPostSlugsByAuthor(params.slug, isEnabled);
+const AuthorPosts = async ({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) => {
+  const { slug } = await params;
+  const { isEnabled } = await draftMode();
+  const posts = await getAllPostsByAuthor(slug, 1, isEnabled);
+  const { totalPages } = await getAllPostSlugsByAuthor(slug, isEnabled);
 
   return (
     <main className="pt-2 pb-12">
-      <PaginatedClient posts={posts} totalPages={totalPages} params={params} />
+      <PaginatedClient
+        posts={posts}
+        totalPages={totalPages}
+        params={{ slug }}
+      />
     </main>
   );
 };

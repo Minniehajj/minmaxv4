@@ -1,10 +1,10 @@
 "use client";
 import * as Tooltip from "@radix-ui/react-tooltip";
-import Image, { ImageProps } from "next/image";
-import { FC, useCallback, useEffect, useState } from "react";
-import { CardToolTipProps } from ".";
-import { Card, Cards } from "scryfall-api";
 import clsx from "clsx";
+import Image, { type ImageProps } from "next/image";
+import { type FC, useCallback, useState } from "react";
+import { type Card, Cards } from "scryfall-api";
+import type { CardToolTipProps } from ".";
 
 const CardImage = ({ src, alt, onLoad }: ImageProps) => {
   return <Image src={src} alt={alt} width={248} height={346} onLoad={onLoad} />;
@@ -17,7 +17,7 @@ export const CardToolTip: FC<CardToolTipProps> = ({
 }) => {
   const [tooltipOpen, setTooltipOpen] = useState<boolean>(false);
   const [data, setData] = useState<Card | undefined>(undefined);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const isLoading = tooltipOpen && !data;
 
   const fetchData = useCallback(async () => {
     const card = await Cards.byName(name, true);
@@ -25,29 +25,22 @@ export const CardToolTip: FC<CardToolTipProps> = ({
     return card;
   }, [name]);
 
-  useEffect(() => {
-    if (tooltipOpen) {
-      setIsLoading(true);
-      fetchData();
-    }
-  }, [fetchData, tooltipOpen]);
-
   return (
     <Tooltip.Provider delayDuration={0}>
       <Tooltip.Root
         open={tooltipOpen}
-        onOpenChange={(open) => setTooltipOpen(open)}
+        onOpenChange={(open) => {
+          setTooltipOpen(open);
+          if (open) void fetchData();
+        }}
       >
         <Tooltip.Trigger asChild>
           <button
+            type="button"
             className={clsx(
               `${props.className} text-theme-blue-dark dark:text-theme-blue`,
-              isLoading ? "hover:cursor-wait" : "hover:cursor-auto"
+              isLoading ? "hover:cursor-wait" : "hover:cursor-auto",
             )}
-            onClick={async () => {
-              await fetchData();
-              setTooltipOpen(!tooltipOpen);
-            }}
           >
             {amount && <span>{amount} </span>}
             <span>{name}</span>
@@ -56,17 +49,12 @@ export const CardToolTip: FC<CardToolTipProps> = ({
 
         <Tooltip.Content className="rounded-sm">
           {data?.image_uris && (
-            <CardImage
-              src={data.image_uris.png}
-              alt={data.name}
-              onLoad={() => setIsLoading(false)}
-            />
+            <CardImage src={data.image_uris.png} alt={data.name} />
           )}
           {data?.card_faces && (
             <CardImage
               src={data.card_faces[0]?.image_uris?.png || ""}
               alt={data.name}
-              onLoad={() => setIsLoading(false)}
             />
           )}
           <Tooltip.Arrow />

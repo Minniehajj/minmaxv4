@@ -13,7 +13,7 @@ const indexAlgolia = async () => {
 
   const algoliaClient = algoliasearch(
     NEXT_PUBLIC_ALGOLIA_APP_ID,
-    ALGOLIA_ADMIN_KEY
+    ALGOLIA_ADMIN_KEY,
   );
   const algoliaIndex = algoliaClient.initIndex(ALGOLIA_INDEX);
 
@@ -27,22 +27,20 @@ const indexAlgolia = async () => {
       content_type: "post",
       limit: 1000,
     });
-    
-    const posts = items.map(post => ({
+
+    const posts = items.map((post) => ({
       url: `/article/${post.fields.slug}/`,
       // content: `${removeMd(post.fields.body)}`,
       // we want content to be only the first two paragraphs
       content: `${removeMd(post.fields.body).split("\n").slice(0, 2).join(" ")}`,
       title: post.fields.title,
-      objectID: post.sys.id
+      objectID: post.sys.id,
     }));
 
-    const indexedContent = await algoliaIndex.saveObjects(posts);
-
-    
+    const _indexedContent = await algoliaIndex.saveObjects(posts);
   } catch (err) {
     console.error(err);
   }
-}
+};
 
 export default indexAlgolia;

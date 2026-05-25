@@ -5,7 +5,7 @@ import { fetchGraphQL } from "./fetchGraphQL";
 
 export const getPostAndMorePosts = async (
   slug: string,
-  preview: boolean
+  preview: boolean,
 ): Promise<{
   post: PostProps | null;
   morePosts: PostProps[];
@@ -13,26 +13,26 @@ export const getPostAndMorePosts = async (
   const entry = await fetchGraphQL(
     `query {
       postCollection(where: { slug: "${slug}" }, preview: ${
-      preview ? "true" : "false"
-    }, limit: 1) {
+        preview ? "true" : "false"
+      }, limit: 1) {
         items {
           ${POST_GRAPHQL_FIELDS}
         }
       }
     }`,
-    preview
+    preview,
   );
   const entries = await fetchGraphQL(
     `query {
       postCollection(where: { slug_not_in: "${slug}" }, order: publishDate_DESC, preview: ${
-      preview ? "true" : "false"
-    }, limit: 2) {
+        preview ? "true" : "false"
+      }, limit: 2) {
         items {
           ${POST_GRAPHQL_FIELDS}
         }
       }
     }`,
-    preview
+    preview,
   );
   return {
     post: extractPost(entry?.data ?? {}),

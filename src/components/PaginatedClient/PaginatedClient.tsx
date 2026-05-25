@@ -1,9 +1,9 @@
 "use client";
 
-import { PostProps } from "@/types";
-import { MoreArticles } from "../MoreArticles";
-import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
+import type { PostProps } from "@/types";
+import { MoreArticles } from "../MoreArticles";
 
 const PaginatedClient = ({
   posts,
@@ -28,7 +28,7 @@ const PaginatedClient = ({
       />
       <AnimatePresence>
         <motion.div
-          key={backgroundImage + "-background"}
+          key={`${backgroundImage}-background`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.75 }}
           exit={{ opacity: 0 }}

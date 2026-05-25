@@ -1,7 +1,4 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "@radix-ui/react-icons";
-import clsx from "clsx";
-import Link from "next/link";
-import { PaginationProps } from ".";
 import {
   Pagination as PaginationComponent,
   PaginationContent,
@@ -9,6 +6,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import type { PaginationProps } from ".";
 export const Pagination = ({
   pages,
   currentPage,

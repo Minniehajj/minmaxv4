@@ -1,6 +1,6 @@
 export const fetchGraphQL = async (
   query: string,
-  preview = false
+  preview = false,
 ): Promise<{ data: unknown; errors?: unknown }> => {
   try {
     const response = await fetch(
@@ -17,7 +17,7 @@ export const fetchGraphQL = async (
         },
         body: JSON.stringify({ query }),
         next: { tags: ["posts"] },
-      }
+      },
     );
 
     const json = await response.json();

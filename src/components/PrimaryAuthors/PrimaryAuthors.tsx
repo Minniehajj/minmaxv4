@@ -1,15 +1,14 @@
-import { Author } from "@/types";
+import { TwitterLogoIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import Link from "next/link";
-import { TwitterLogoIcon } from "@radix-ui/react-icons";
+import type { Author } from "@/types";
 
 const PrimaryAuthors = ({ authors }: { authors: Author[] }) => {
   return (
@@ -41,7 +40,7 @@ const PrimaryAuthors = ({ authors }: { authors: Author[] }) => {
               {author.twitter && (
                 <Link
                   className="text-theme-black dark:text-theme-white"
-                  href={"https://twitter.com/" + `${author.twitter}`}
+                  href={`https://twitter.com/${author.twitter}`}
                   target="_blank"
                 >
                   <p className="text-theme-primary flex items-center gap-2">

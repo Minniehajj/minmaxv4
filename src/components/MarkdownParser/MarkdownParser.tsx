@@ -1,13 +1,13 @@
 import { richTextFromMarkdown } from "@contentful/rich-text-from-markdown";
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
 import { BLOCKS } from "@contentful/rich-text-types";
-import React, { Key } from "react";
-import { MarkdownParserProps } from "./MarkdownParser.types";
 import Image from "next/image";
-// import { CardToolTip } from "../CardToolTip";
-import { ArticleBody, ArticleBodyProps } from "../ArticleBody";
+import type { Key } from "react";
 import parseNode from "@/lib/parseNode";
+// import { CardToolTip } from "../CardToolTip";
+import { ArticleBody, type ArticleBodyProps } from "../ArticleBody";
 import { CardToolTip } from "../CardToolTip";
+import type { MarkdownParserProps } from "./MarkdownParser.types";
 
 export const MarkdownParser = async ({
   children = "",
@@ -22,7 +22,7 @@ export const MarkdownParser = async ({
       [BLOCKS.EMBEDDED_ASSET]: (asset: any) => {
         return (
           <Image
-            src={"https:" + asset.data.target.sys.id}
+            src={`https:${asset.data.target.sys.id}`}
             width={asset.width || 1920}
             height={asset.height || 1080}
             alt={asset.data.target.sys.alt || "Image"}
@@ -30,10 +30,10 @@ export const MarkdownParser = async ({
           />
         );
       },
-      ["linkReference"]: (node: any) => {
+      linkReference: (node: any) => {
         return <CardToolTip name={node.value} />;
       },
-      ["iframe"]: (node: any) => {
+      iframe: (node: any) => {
         return (
           <div
             className="aspect-video"
@@ -43,45 +43,33 @@ export const MarkdownParser = async ({
       },
       [BLOCKS.PARAGRAPH]: (node: any) => {
         const block = node.content.map(
-          (
-            child: JSX.IntrinsicAttributes & ArticleBodyProps,
-            index: Key | null | undefined
-          ) => {
+          (child: ArticleBodyProps, index: Key | null | undefined) => {
             return <ArticleBody {...child} key={index} />;
-          }
+          },
         );
         return <p>{block}</p>;
       },
       [BLOCKS.HEADING_1]: (node: any) => {
         const block = node.content.map(
-          (
-            child: JSX.IntrinsicAttributes & ArticleBodyProps,
-            index: Key | null | undefined
-          ) => {
+          (child: ArticleBodyProps, index: Key | null | undefined) => {
             return <ArticleBody {...child} key={index} />;
-          }
+          },
         );
         return <h1>{block}</h1>;
       },
       [BLOCKS.HEADING_2]: (node: any) => {
         const block = node.content.map(
-          (
-            child: JSX.IntrinsicAttributes & ArticleBodyProps,
-            index: Key | null | undefined
-          ) => {
+          (child: ArticleBodyProps, index: Key | null | undefined) => {
             return <ArticleBody {...child} key={index} />;
-          }
+          },
         );
         return <h2>{block}</h2>;
       },
       [BLOCKS.HEADING_3]: (node: any) => {
         const block = node.content.map(
-          (
-            child: JSX.IntrinsicAttributes & ArticleBodyProps,
-            index: Key | null | undefined
-          ) => {
+          (child: ArticleBodyProps, index: Key | null | undefined) => {
             return <ArticleBody {...child} key={index} />;
-          }
+          },
         );
         return <h3>{block}</h3>;
       },

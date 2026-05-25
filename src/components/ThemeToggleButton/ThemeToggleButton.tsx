@@ -1,20 +1,13 @@
 "use client";
+import { useTheme } from "next-themes";
 import BlackManaSymbol from "@/public/black_mana_symbol.svg";
 import WhiteManaSymbol from "@/public/white_mana_symbol.svg";
-import { useTheme } from "next-themes";
-
-import { Theme } from ".";
 import { ToggleSwitch } from "../ToggleSwitch";
-import { useEffect, useState } from "react";
+import { Theme } from ".";
 
 const ThemeToggleButton = () => {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-
   const isDark = theme === Theme.dark;
-
-  if (!mounted) return null;
 
   return (
     <ToggleSwitch

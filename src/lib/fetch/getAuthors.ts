@@ -1,10 +1,10 @@
-import { Author } from "@/types";
+import type { Author } from "@/types";
 import { extractAuthors } from "../extract";
 import { AUTHOR_GRAPHQL_FIELDS } from "../graphQLFields";
 import { fetchGraphQL } from "./fetchGraphQL";
 
 export const getAuthors = async (
-  preview: boolean
+  preview: boolean,
 ): Promise<{
   authors: Author[];
 }> => {
@@ -16,7 +16,7 @@ export const getAuthors = async (
         }
       }
     }`,
-    preview
+    preview,
   );
 
   return {

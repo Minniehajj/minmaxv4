@@ -1,4 +1,4 @@
-export * from "./post";
+export * from "./author";
 export * from "./image";
 export * from "./link";
-export * from "./author";
+export * from "./post";

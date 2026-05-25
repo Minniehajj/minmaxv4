@@ -1,6 +1,5 @@
 import { getAuthors } from "@/lib/fetch/getAuthors";
 import { getAllPostSlugs } from "@/lib/fetch/getPosts";
-import { MetadataRoute } from "next";
 
 export default async function sitemap() {
   const { slugs } = await getAllPostSlugs(false);

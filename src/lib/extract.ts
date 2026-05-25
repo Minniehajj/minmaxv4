@@ -1,4 +1,4 @@
-import { Author, PostProps } from "@/types";
+import type { Author, PostProps } from "@/types";
 import getReadTime from "./getReadTime";
 
 const FALLBACK_HERO_IMAGE: PostProps["heroImage"] = {

@@ -1,13 +1,11 @@
 "use client";
-import { PostProps } from "@/types";
-import * as Avatar from "@radix-ui/react-avatar";
 import { ArrowRightIcon, CalendarIcon, TimerIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
-import { Key } from "react";
-import { CardGridImage } from "../CardGridImage";
-import { AuthorsGroup } from "../AuthorsGroup";
-import { Pagination } from "../Pagination";
 import { formatDateTime } from "@/lib/utils";
+import type { PostProps } from "@/types";
+import { AuthorsGroup } from "../AuthorsGroup";
+import { CardGridImage } from "../CardGridImage";
+import { Pagination } from "../Pagination";
 
 export const MoreArticles = ({
   data,
